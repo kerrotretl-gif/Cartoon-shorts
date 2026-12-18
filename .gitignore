@@ -5,3 +5,21 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# cartoon shorts
+out/
+tools/models/
+bridge-short/audio/_cache/
+backup/
+src/sandboxes/
+src/videos/*_cam/
+src/videos/*_world/
+src/videos/*_mat/
+src/videos/*_char/
+src/videos/*_post/
+# the skill is re-cloned by tools/setup.sh; its reference frames must never be uploaded
+.claude/skills/cartoon-3d-short/
+# rebuilt by bridge-short/audio/mix.py
+bridge-short/audio/*.wav
+.agents/skills/cartoon-3d-short/
+__pycache__/
