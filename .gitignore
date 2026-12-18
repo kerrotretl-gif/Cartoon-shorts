@@ -23,3 +23,4 @@ src/videos/*_post/
 bridge-short/audio/*.wav
 .agents/skills/cartoon-3d-short/
 __pycache__/
+*.bundle
