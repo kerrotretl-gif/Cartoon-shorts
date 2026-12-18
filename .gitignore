@@ -26,3 +26,5 @@ __pycache__/
 *.bundle
 # rebuilt by zanzibar-short/audio/zmix.py
 zanzibar-short/audio/*.wav
+wish-short/audio/*.wav
+wish-short/audio/music/

@@ -1,0 +1,27 @@
+# The Wish (In this town...), narrator = the hero (teen), dialogue lines in other voices
+In this town, when you turn eighteen, you throw one coin into the fountain, and you get one wish.
+And it always comes true.
+My sister wished for a million dollars. The next morning, a truck dumped a mountain of coins on our lawn.
+Mr. Patel wished to be taller. Now he waters his roof.
+Everybody wishes for money, muscles, or a faster car.
+Everybody except me.
+Because of my grandpa, Joe.
+Grandpa Joe taught me to ride a bike, made me dinosaur pancakes every Sunday, and once lent me twenty dollars I never paid back.
+But last year, he started forgetting things. His keys. My name. Then, me.
+Now when I knock on his door, he just smiles and asks,
+@am_santa:1.0:0.25 Who are you, kid?
+So I tried everything.
+I showed him our old photos. Nothing.
+I made him dinosaur pancakes. He said they looked like potatoes.
+I rode my old blue bike past his window, ten times. He waved at me like a stranger.
+Then, it was my birthday.
+The whole town came to the fountain to see what I would wish for.
+My sister whispered,
+@af_bella:1.1:0.25 Wish for a Lamborghini!
+I threw my coin, closed my eyes, and wished that Grandpa would remember me. Just once.
+@am_eric:1.27:0.55 Every light in town went out.
+Then, a voice behind me said,
+@am_santa:0.95:0.35 Well, happy birthday, champ.
+@am_eric:1.27:0.6 Grandpa remembered everything. My name. The bike. The pancakes.
+@am_eric:1.2:0.5 And the twenty dollars.
+What would you wish for?

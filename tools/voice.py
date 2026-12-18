@@ -13,6 +13,7 @@ so words.json always spells the script exactly. Sentences where the recogniser h
 usage: python3 tools/voice.py SCRIPT.txt OUT_DIR [--voice am_michael] [--speed 1.0] [--gap 0.28]
                [--lead 0.15] [--length SECONDS]
 SCRIPT.txt: one spoken sentence per line; blank lines and lines starting with # or > are ignored.
+A line may start with "@voice[:speed[:gap]] " to speak it with another voice / speed / following gap (dialogue lines).
 --length pads the wav with silence to exactly that many seconds (match the picture's TOTAL / FPS).
 """
 import argparse, difflib, json, os, re, sys, wave
@@ -231,6 +232,18 @@ def main():
     a = ap.parse_args()
     lines = [l.strip() for l in open(a.script, encoding="utf-8")]
     lines = [l for l in lines if l and not l.startswith(("#", ">"))]
+    over = []
+    for k, l in enumerate(lines):
+        o = {}
+        if l.startswith("@"):
+            head, l = l.split(None, 1)
+            parts = head[1:].split(":")
+            if parts[0] not in VOICES:
+                sys.exit(f"unknown voice {parts[0]}")
+            o["sid"] = VOICES.index(parts[0])
+            if len(parts) > 1 and parts[1]: o["speed"] = float(parts[1])
+            if len(parts) > 2 and parts[2]: o["gap"] = float(parts[2])
+        lines[k] = l; over.append(o)
     os.makedirs(a.out, exist_ok=True)
 
     pr = Pronouncer()
@@ -243,16 +256,17 @@ def main():
     sid = VOICES.index(a.voice)
     chunks, sent_spans = [np.zeros(int(SR * a.lead))], []
     t = a.lead
-    for line, spoken in zip(lines, spoken_lines):
-        g = engine.generate(spoken, sid=sid, speed=a.speed)
+    for line, spoken, o in zip(lines, spoken_lines, over):
+        g = engine.generate(spoken, sid=o.get("sid", sid), speed=o.get("speed", a.speed))
         x = np.asarray(g.samples, np.float64)
         if not len(x):
             sys.exit(f"TTS produced no audio for: {spoken}")
         x = x[: speech_end(x, g.sample_rate) + int(g.sample_rate * 0.04)]
         x48 = resample_poly(x, SR, g.sample_rate)
         sent_spans.append((line, t, t + len(x48) / SR, x))
-        chunks += [x48, np.zeros(int(SR * a.gap))]
-        t += len(x48) / SR + a.gap
+        gap = o.get("gap", a.gap)
+        chunks += [x48, np.zeros(int(SR * gap))]
+        t += len(x48) / SR + gap
         print(f"  {t:6.2f}s  {line[:70]}", file=sys.stderr)
     v = np.concatenate(chunks)
     if a.length:
